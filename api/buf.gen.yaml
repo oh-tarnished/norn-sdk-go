@@ -1,0 +1,13 @@
+# Regenerates the repository (its root is ..) from the API:
+# scripts/generate.sh and the regenerate workflow run it, after building the
+# reference images sdk.yaml lists.
+version: v2
+inputs:
+  - directory: https://github.com/shokki-engineering/norn.git#tag=v1.0.0-rc.3,subdir=protobuf
+plugins:
+  - local: protoc-gen-sdk
+    out: ..
+    strategy: all
+    opt:
+      - lang=go
+      - config=sdk.yaml

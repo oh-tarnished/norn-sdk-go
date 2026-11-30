@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/the-protobuf-project/sdk/main/schema/sdk.schema.json
+#
+# The Norn Go SDK. Norn publishes no Go client; its protobuf/ tree is the API's
+# source of truth, so this SDK is generated from it at the release the local
+# daemon runs (`norn --version`). `just gen sdk-norn`, then push .cache/sdk/norn-sdk-go
+# to github.com/oh-tarnished/norn-sdk-go; this repository requires it from there.
+version: 1
+name: norn
+title: Norn
+description: Go client for Norn, the temporal data engine that keeps the AMR telemetry history.
+organization: oh-tarnished
+homepage: https://github.com/oh-tarnished/norn-sdk-go
+# Norn's protos are AGPL-3.0-or-later (every file's SPDX header), so the SDK
+# generated from them carries the same licence and copyright line.
+license:
+  spdx: AGPL-3.0-or-later
+  file: LICENSE
+  copyright: 2026 Srikanth K
+client:
+  # The Homebrew service's socket; NORN_ENDPOINT overrides it (e.g. a remote
+  # tcp host with [remote] TLS and a bearer token).
+  # host:port only here; the Homebrew service listens on a Unix socket, so
+  # NORN_ENDPOINT=unix:///opt/homebrew/var/run/norn/norn.sock at run time.
+  endpoint: localhost:7443
+  tls: false
+  env_prefix: NORN
+  auth:
+    type: bearer
+    env: NORN_TOKEN
+  timeout: 10s
+  max_retries: 2
+source:
+  input: https://github.com/shokki-engineering/norn.git#tag=v1.0.0-rc.3,subdir=protobuf
+services:
+  - proto: norn.stream.v1.StreamService
+    name: Streams
+  - proto: norn.entity.v1.EntityService
+    name: Entities
+  - proto: norn.signal.v1.SignalService
+    name: Signals
+  # norn.telemetry.v1.TelemetryService has only streaming RPCs (AppendSamples,
+  # SubscribeEvents), so it has no facade; its gRPC stub is in pb/telemetrypb.
+  - proto: norn.query.v1.QueryService
+    name: Query
+  - proto: norn.state.v1.StateService
+    name: State
+  - proto: norn.replay.v1.ReplayService
+    name: Replay
+  - proto: norn.admin.v1.AdminService
+    name: Admin
+# Server- and bidi-streaming RPCs: the Go facade is unary-only. They stay
+# callable through the gRPC stubs the SDK ships in pb/ (AppendSamples is how
+# telemetry is written).
+methods:
+  norn.telemetry.v1.TelemetryService.AppendSamples: {exclude: true}
+  norn.telemetry.v1.TelemetryService.SubscribeEvents: {exclude: true}
+  norn.query.v1.QueryService.QuerySamples: {exclude: true}
+  # Long-running (google.longrunning): not in the Go facade yet; stubs in pb/.
+  norn.admin.v1.AdminService.CreateBackup: {exclude: true}
+  norn.stream.v1.StreamService.ApplyStreamRetention: {exclude: true}
+  norn.stream.v1.StreamService.CompactStream: {exclude: true}
+  norn.stream.v1.StreamService.ExportStream: {exclude: true}
+  norn.stream.v1.StreamService.VerifyStream: {exclude: true}
+languages:
+  go:
+    module: github.com/oh-tarnished/norn-sdk-go
+    repository: oh-tarnished/norn-sdk-go
+    package: norn
+    go_version: "1.26"
+    output: sdk
+    examples: false

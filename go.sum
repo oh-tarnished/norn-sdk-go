@@ -1,3 +1,5 @@
+buf.build/gen/go/the-protobuf-project/mcp/protocolbuffers/go v1.36.12-20261205102345-e5654a3caf37.2 h1:nvu/Nh5XQZAYxmQFxYZWIAz5yO6j/gf4oRrIifNJMgU=
+buf.build/gen/go/the-protobuf-project/mcp/protocolbuffers/go v1.36.12-20261205102345-e5654a3caf37.2/go.mod h1:kZ9MgyFupt5piI1hdfklJMhjLg2hGfXi15CyD6NlyXI=
 cloud.google.com/go v0.123.0 h1:2NAUJwPR47q+E35uaJeYoNhuNEM9kM8SjgRgdeOJUSE=
 cloud.google.com/go v0.123.0/go.mod h1:xBoMV08QcqUGuPW65Qfm1o9Y4zKZBpGS+7bImXLTAZU=
 cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a h1:jW1ZLFy9oa5ai8LOI40z6s+DL1cO/L1KSm9hVGnibn8=
@@ -40,10 +42,10 @@ github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10 h1:GFCKgm
 github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10/go.mod h1:t/avpk3KcrXxUnYOhZhMXJlSEyie6gQbtLq5NM3loB8=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
-github.com/the-protobuf-project/mcp v1.8.0 h1:uOT1av7jwj/JSBsqdhLdGvLCatS2cDpfxOWg9sJ/ifs=
-github.com/the-protobuf-project/mcp v1.8.0/go.mod h1:ogG/ICx/3ghvIC4xesbUrhZncAQLqELx0rWtRlqdhI8=
-github.com/the-protobuf-project/resourcename v0.0.0-20260616190751-3e187a5d3da5 h1:m8/J/TsjRtkLQhoTI9paqNTsZRZJGC1wKRXKGMyjzTQ=
-github.com/the-protobuf-project/resourcename v0.0.0-20260616190751-3e187a5d3da5/go.mod h1:X3nFso82MhGJMckMXLG0FtyYtCyWgkJmt4QOdKALDFY=
+github.com/the-protobuf-project/mcp v1.10.0 h1:aEZfyyvfSvQVK5+lLFGgjWy7VYQkaXv56/dV5weQPL4=
+github.com/the-protobuf-project/mcp v1.10.0/go.mod h1:lFbZxO2DcaVqwBm3/P83daRokTuTrnu4e0ENUg14bOs=
+github.com/the-protobuf-project/resourcename v0.1.0 h1:za7DggyJwBiW5eF6qt0+H6rnLDzrBmOOLSh6dVSzJJE=
+github.com/the-protobuf-project/resourcename v0.1.0/go.mod h1:99Yp7bGX2VcSc/73zyETqLb9bG7q4dFQKfBpP0MFTdA=
 go.opentelemetry.io/auto/sdk v1.2.2 h1:ErNn7NW2t1F9CFBLb9iyPMyLRbcEd07l5m/StCe9AEE=
 go.opentelemetry.io/auto/sdk v1.2.2/go.mod h1:Ca3X8ec6gdTYjAirla//dnp05ECtQPfN4Ut74OJLVsQ=
 go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.67.0 h1:yI1/OhfEPy7J9eoa6Sj051C7n5dvpj0QX8g4sRchg04=

@@ -5,8 +5,8 @@ go 1.26.4
 require (
 	cloud.google.com/go/longrunning v1.5.0
 	github.com/googleapis/gax-go/v2 v2.27.1
-	github.com/the-protobuf-project/mcp v1.8.0
-	github.com/the-protobuf-project/resourcename v0.0.0-20260616190751-3e187a5d3da5
+	github.com/the-protobuf-project/mcp v1.10.0
+	github.com/the-protobuf-project/resourcename v0.1.0
 	go.opentelemetry.io/otel/trace v1.48.0
 	google.golang.org/api v0.317.0
 	google.golang.org/genproto v0.0.0-20261123191846-1e707ab9fbc2
@@ -17,6 +17,7 @@ require (
 )
 
 require (
+	buf.build/gen/go/the-protobuf-project/mcp/protocolbuffers/go v1.36.12-20261205102345-e5654a3caf37.2 // indirect
 	cloud.google.com/go v0.123.0 // indirect
 	cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a // indirect
 	cloud.google.com/go/auth/oauth2adapt v0.3.1 // indirect

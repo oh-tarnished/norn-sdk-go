@@ -3,14 +3,14 @@ module github.com/oh-tarnished/norn-sdk-go
 go 1.26.4
 
 require (
-	cloud.google.com/go/longrunning v1.5.0
+	cloud.google.com/go/longrunning v1.6.0
 	github.com/googleapis/gax-go/v2 v2.27.1
 	github.com/the-protobuf-project/mcp v1.10.0
 	github.com/the-protobuf-project/resourcename v0.1.0
 	go.opentelemetry.io/otel/trace v1.48.0
 	google.golang.org/api v0.319.0
 	google.golang.org/genproto v0.0.0-20261123191846-1e707ab9fbc2
-	google.golang.org/genproto/googleapis/api v0.0.0-20261123191846-1e707ab9fbc2
+	google.golang.org/genproto/googleapis/api v0.0.0-20261208174415-ec42e8b014cb
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261208174415-ec42e8b014cb
 	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12
